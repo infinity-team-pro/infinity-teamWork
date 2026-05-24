@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0a0a12" />
+<title>Infinity team — Ищем людей в команду (Digital / AI проекты)</title>
+<meta name="description" content="Мы развиваем digital и AI проекты. Ищем менеджеров, видеомонтажёров, разработчиков и дизайнеров. Удалённо, гибкий график, понятная оплата." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* ---------- RESET / BASE ---------- */
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    background:#0a0a12;
+    color:#e7e7ef;
+    line-height:1.6;
+    overflow-x:hidden;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  img,svg{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+  /* ---------- BACKGROUND (lightweight, no heavy blur) ---------- */
+  .bg-grid{
+    position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(124,92,255,.18), transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(255,92,170,.14), transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(92,200,255,.08), transparent 60%),
+      #0a0a12;
+  }
+  .bg-grid::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(ellipse at center, black 30%, transparent 80%);
+    -webkit-mask-image:radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  /* ---------- CUSTOM CURSOR ---------- */
+  .cursor-dot,.cursor-ring{
+    position:fixed;top:0;left:0;pointer-events:none;z-index:9999;
+    transform:translate(-50%,-50%);
+    will-change:transform;
+    mix-blend-mode:screen;
+  }
+  .cursor-dot{
+    width:8px;height:8px;border-radius:50%;
+    background:radial-gradient(circle, #fff 0%, #b48bff 60%, transparent 100%);
+    box-shadow:0 0 12px rgba(180,139,255,.9);
+  }
+  .cursor-ring{
+    width:38px;height:38px;border-radius:50%;
+    border:1.5px solid rgba(180,139,255,.55);
+    transition:width .2s ease, height .2s ease, border-color .2s ease, background-color .2s ease;
+  }
+  .cursor-ring.hover{
+    width:60px;height:60px;
+    border-color:rgba(255,255,255,.9);
+    background:rgba(180,139,255,.12);
+  }
+  @media (hover:none),(pointer:coarse){
+    .cursor-dot,.cursor-ring{display:none}
+    body{cursor:auto}
+  }
+  @media (hover:hover) and (pointer:fine){
+    body, a, button{cursor:none}
+  }
+
+  /* ---------- LAYOUT ---------- */
+  .container{max-width:1200px;margin:0 auto;padding:0 24px;width:100%}
+  section{padding:100px 0;position:relative}
+  @media(max-width:768px){section{padding:70px 0}}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:16px 0;
+    background:rgba(10,10,18,.65);
+    backdrop-filter:saturate(140%) blur(10px);
+    -webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .logo-mark{
+    width:32px;height:32px;border-radius:9px;
+    background:conic-gradient(from 180deg, #7c5cff, #ff5caa, #5cc8ff, #7c5cff);
+    display:grid;place-items:center;color:#fff;font-size:14px;
+    box-shadow:0 6px 22px rgba(124,92,255,.4);
+  }
+  .nav-cta{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;
+    background:linear-gradient(135deg,#7c5cff,#ff5caa);
+    color:#fff;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(124,92,255,.4)}
+  .nav-cta svg{width:16px;height:16px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    padding-top:140px;padding-bottom:80px;text-align:center;
+  }
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:8px 16px;border-radius:999px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.1);
+    font-size:13px;color:#cfcfe0;margin-bottom:28px;
+  }
+  .hero-badge .dot{
+    width:8px;height:8px;border-radius:50%;background:#5cffaa;
+    box-shadow:0 0 12px #5cffaa;
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;transform:scale(1)}
+    50%{opacity:.6;transform:scale(1.15)}
+  }
+  h1{
+    font-size:clamp(36px,7vw,84px);
+    font-weight:900;letter-spacing:-.03em;line-height:1.05;margin-bottom:24px;
+  }
+  .rainbow-text{
+    background:linear-gradient(
+      90deg,
+      #ff5c5c,#ffb35c,#ffe95c,#5cff7d,#5cd4ff,#7c5cff,#ff5cd4,#ff5c5c
+    );
+    background-size:300% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+    animation:rainbow 6s linear infinite;
+    will-change:background-position;
+  }
+  @keyframes rainbow{
+    0%{background-position:0% 50%}
+    100%{background-position:300% 50%}
+  }
+  .hero p.lead{
+    font-size:clamp(16px,2vw,20px);
+    color:#bfbfd0;max-width:680px;margin:0 auto 40px;
+  }
+  .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:16px 30px;border-radius:14px;font-weight:600;font-size:16px;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    position:relative;overflow:hidden;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,#7c5cff,#ff5caa);
+    color:#fff;
+    box-shadow:0 10px 32px rgba(124,92,255,.35);
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(124,92,255,.5)}
+  .btn-ghost{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.12);
+    color:#e7e7ef;
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+  .btn svg{width:18px;height:18px}
+
+  /* ---------- ROULETTE (centerpiece) ---------- */
+  .roulette-wrap{
+    margin:80px auto 0;
+    display:flex;flex-direction:column;align-items:center;gap:24px;
+  }
+  .roulette-title{
+    font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#8888a0;
+    display:flex;align-items:center;gap:10px;
+  }
+  .roulette-title::before,.roulette-title::after{
+    content:"";width:32px;height:1px;background:linear-gradient(90deg,transparent,#444);
+  }
+  .roulette-title::after{background:linear-gradient(90deg,#444,transparent)}
+  .roulette{
+    position:relative;
+    width:min(360px,86vw);height:min(360px,86vw);
+  }
+  .roulette-pointer{
+    position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+    width:0;height:0;
+    border-left:14px solid transparent;border-right:14px solid transparent;
+    border-top:22px solid #fff;
+    filter:drop-shadow(0 4px 8px rgba(255,255,255,.4));
+    z-index:3;
+  }
+  .roulette-wheel{
+    position:absolute;inset:0;border-radius:50%;
+    transition:transform 3.2s cubic-bezier(.17,.67,.2,1);
+    box-shadow:
+      0 0 0 6px rgba(255,255,255,.06),
+      0 0 0 7px rgba(255,255,255,.15),
+      0 20px 60px rgba(124,92,255,.35);
+    will-change:transform;
+  }
+  .roulette-wheel svg{width:100%;height:100%;display:block}
+  .roulette-center{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:110px;height:110px;border-radius:50%;
+    background:linear-gradient(135deg,#1a1a28,#0f0f1a);
+    border:2px solid rgba(255,255,255,.12);
+    display:grid;place-items:center;
+    z-index:2;cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease;
+    font-weight:800;font-size:16px;letter-spacing:.04em;
+    color:#fff;
+    box-shadow:inset 0 0 20px rgba(124,92,255,.25), 0 8px 24px rgba(0,0,0,.5);
+  }
+  .roulette-center:hover{transform:translate(-50%,-50%) scale(1.06);box-shadow:inset 0 0 28px rgba(124,92,255,.45), 0 12px 36px rgba(124,92,255,.4)}
+  .roulette-center:active{transform:translate(-50%,-50%) scale(.96)}
+  .roulette-center.spinning{pointer-events:none;opacity:.7}
+  .roulette-center span{
+    background:linear-gradient(135deg,#7c5cff,#ff5caa);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    -webkit-text-fill-color:transparent;
+  }
+
+  .role-result{
+    margin-top:10px;min-height:60px;
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    text-align:center;opacity:0;transform:translateY(8px);
+    transition:opacity .4s ease, transform .4s ease;
+  }
+  .role-result.show{opacity:1;transform:translateY(0)}
+  .role-result-label{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#8888a0}
+  .role-result-name{font-size:24px;font-weight:800}
+  .role-result-desc{font-size:15px;color:#bfbfd0;max-width:420px}
+  .role-result .btn{margin-top:10px;padding:12px 22px;font-size:14px}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section-head{text-align:center;margin-bottom:60px}
+  .section-tag{
+    display:inline-block;padding:6px 14px;border-radius:999px;
+    background:rgba(124,92,255,.12);color:#b48bff;
+    font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:600;
+    margin-bottom:16px;
+  }
+  h2{font-size:clamp(28px,4.5vw,48px);font-weight:800;letter-spacing:-.025em;line-height:1.1;margin-bottom:16px}
+  .section-head p{color:#a8a8bd;max-width:620px;margin:0 auto;font-size:17px}
+
+  /* ---------- ABOUT ---------- */
+  .about-card{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:24px;padding:48px;
+    max-width:880px;margin:0 auto;text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .about-card::before{
+    content:"";position:absolute;inset:-2px;border-radius:24px;padding:1px;
+    background:linear-gradient(135deg, rgba(124,92,255,.4), transparent 40%, transparent 60%, rgba(255,92,170,.4));
+    -webkit-mask:linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    pointer-events:none;
+  }
+  .about-card p{font-size:18px;color:#cfcfe0}
+  @media(max-width:640px){.about-card{padding:32px 24px}.about-card p{font-size:16px}}
+
+  /* ---------- FEATURE GRID ---------- */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:900px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.grid-3{grid-template-columns:1fr}}
+
+  .feature{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:18px;padding:28px;
+    transition:transform .3s ease, border-color .3s ease, background .3s ease;
+    will-change:transform;
+  }
+  .feature:hover{
+    transform:translateY(-6px);
+    border-color:rgba(124,92,255,.4);
+    background:rgba(124,92,255,.06);
+  }
+  .feature-icon{
+    width:48px;height:48px;border-radius:12px;
+    background:linear-gradient(135deg, rgba(124,92,255,.18), rgba(255,92,170,.12));
+    border:1px solid rgba(124,92,255,.25);
+    display:grid;place-items:center;margin-bottom:18px;
+    font-size:22px;
+  }
+  .feature h3{font-size:18px;font-weight:700;margin-bottom:8px}
+  .feature p{color:#a8a8bd;font-size:15px}
+
+  /* ---------- VACANCIES ---------- */
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  @media(max-width:760px){.grid-2{grid-template-columns:1fr}}
+  .vacancy{
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;padding:32px;
+    transition:transform .3s ease, border-color .3s ease;
+    position:relative;overflow:hidden;
+    will-change:transform;
+  }
+  .vacancy::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--c1),var(--c2));
+    opacity:0;transition:opacity .3s ease;
+  }
+  .vacancy:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.18)}
+  .vacancy:hover::before{opacity:1}
+  .vacancy-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .vacancy-emoji{
+    width:54px;height:54px;border-radius:14px;
+    background:linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.1);
+    display:grid;place-items:center;font-size:26px;
+  }
+  .vacancy h3{font-size:22px;font-weight:800}
+  .vacancy ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .vacancy li{display:flex;gap:10px;color:#bfbfd0;font-size:15px}
+  .vacancy li::before{
+    content:"";flex-shrink:0;margin-top:9px;
+    width:6px;height:6px;border-radius:50%;
+    background:linear-gradient(135deg,var(--c1),var(--c2));
+  }
+
+  /* ---------- PAYMENT ---------- */
+  .payment{
+    background:linear-gradient(135deg, rgba(124,92,255,.08), rgba(255,92,170,.05));
+    border:1px solid rgba(124,92,255,.2);
+    border-radius:28px;padding:56px;
+    max-width:980px;margin:0 auto;
+    position:relative;overflow:hidden;
+  }
+  .payment-list{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:32px}
+  @media(max-width:720px){.payment{padding:36px 24px}.payment-list{grid-template-columns:1fr}}
+  .payment-item{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:18px;border-radius:14px;
+    background:rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.06);
+    transition:background .25s ease, border-color .25s ease;
+  }
+  .payment-item:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+  .payment-icon{
+    flex-shrink:0;width:38px;height:38px;border-radius:10px;
+    background:linear-gradient(135deg,#7c5cff,#ff5caa);
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;
+  }
+  .payment-item p{color:#d4d4e3;font-size:15px}
+
+  /* ---------- WHO ---------- */
+  .who-list{
+    display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:820px;margin:0 auto;
+  }
+  .who-pill{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:14px 22px;border-radius:14px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.1);
+    font-size:16px;color:#e7e7ef;
+    transition:transform .25s ease, border-color .25s ease, background .25s ease;
+  }
+  .who-pill:hover{transform:translateY(-3px);border-color:rgba(124,92,255,.4);background:rgba(124,92,255,.08)}
+  .who-pill .check{
+    width:22px;height:22px;border-radius:50%;
+    background:linear-gradient(135deg,#7c5cff,#ff5caa);
+    display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(124,92,255,.22), transparent 50%),
+      radial-gradient(ellipse at 70% 80%, rgba(255,92,170,.18), transparent 50%),
+      rgba(255,255,255,.03);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:32px;padding:80px 40px;text-align:center;
+    max-width:980px;margin:0 auto;position:relative;overflow:hidden;
+  }
+  .cta h2{margin-bottom:18px}
+  .cta p{font-size:18px;color:#bfbfd0;max-width:560px;margin:0 auto 32px}
+  @media(max-width:640px){.cta{padding:56px 24px}}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:40px 0;border-top:1px solid rgba(255,255,255,.06);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+  }
+  .tg-icon-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:10px 18px;border-radius:999px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.1);
+    font-size:14px;font-weight:600;
+    transition:background .25s ease, border-color .25s ease, transform .25s ease;
+  }
+  .tg-icon-btn:hover{background:rgba(34,158,217,.15);border-color:#229ed9;transform:translateY(-2px)}
+  .copyright{font-size:14px;color:#8888a0}
+
+  /* ---------- REVEAL ANIMATIONS (lightweight) ---------- */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- PREFERS REDUCED MOTION ---------- */
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <div class="logo">
+      <div class="logo-mark">∞</div>
+      <span>Infinity team</span>
+    </div>
+    <a class="nav-cta" href="https://t.me/yyfvjk" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+      Telegram
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge reveal"><span class="dot"></span>Открыт набор в команду</div>
+    <h1 class="reveal">Ищем людей<br/><span class="rainbow-text">в команду</span></h1>
+    <p class="lead reveal">Мы развиваем digital и AI проекты и расширяем команду. Если хочешь работать, зарабатывать и расти вместе с нами — присоединяйся.</p>
+    <div class="hero-actions reveal">
+      <a class="btn btn-primary" href="https://t.me/yyfvjk" target="_blank" rel="noopener">
+        Оставить заявку
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#vacancies">Смотреть вакансии</a>
+    </div>
+
+    <!-- ROULETTE -->
+    <div class="roulette-wrap reveal">
+      <div class="roulette-title">Узнай свою <span class="rainbow-text" style="letter-spacing:-.01em">роль</span></div>
+      <div class="roulette">
+        <div class="roulette-pointer"></div>
+        <div class="roulette-wheel" id="wheel">
+          <svg viewBox="0 0 200 200">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#5c8bff"/></linearGradient>
+              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5caa"/><stop offset="1" stop-color="#ff5c5c"/></linearGradient>
+              <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5cc8ff"/><stop offset="1" stop-color="#5cffd4"/></linearGradient>
+              <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#ff5caa"/></linearGradient>
+            </defs>
+            <!-- 4 sectors of 90deg each, starting from -45deg so each sector center is at top/right/bottom/left -->
+            <!-- Sector 0: top (Менеджер) center angle = 0 (pointer points up) -->
+            <path d="M100 100 L100 0 A100 100 0 0 1 200 100 Z" fill="url(#g1)"/>
+            <path d="M100 100 L200 100 A100 100 0 0 1 100 200 Z" fill="url(#g2)"/>
+            <path d="M100 100 L100 200 A100 100 0 0 1 0 100 Z" fill="url(#g3)"/>
+            <path d="M100 100 L0 100 A100 100 0 0 1 100 0 Z" fill="url(#g4)"/>
+            <!-- separators -->
+            <line x1="100" y1="0" x2="100" y2="200" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+            <line x1="0" y1="100" x2="200" y2="100" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+            <!-- emojis in each sector -->
+            <text x="150" y="55" text-anchor="middle" font-size="22" dominant-baseline="middle">💼</text>
+            <text x="150" y="150" text-anchor="middle" font-size="22" dominant-baseline="middle">🎬</text>
+            <text x="50"  y="150" text-anchor="middle" font-size="22" dominant-baseline="middle">💻</text>
+            <text x="50"  y="55"  text-anchor="middle" font-size="22" dominant-baseline="middle">🎨</text>
+            <!-- labels -->
+            <text x="150" y="78" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">МЕНЕДЖЕР</text>
+            <text x="150" y="128" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">МОНТАЖ</text>
+            <text x="50"  y="128" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">РАЗРАБ</text>
+            <text x="50"  y="78"  text-anchor="middle" font-size="9" fill="#fff" font-weight="700">ДИЗАЙН</text>
+          </svg>
+        </div>
+        <button class="roulette-center" id="spinBtn" aria-label="Крутить рулетку"><span>КРУТИ</span></button>
+      </div>
+      <div class="role-result" id="roleResult">
+        <div class="role-result-label">Твоя роль</div>
+        <div class="role-result-name" id="roleName"></div>
+        <div class="role-result-desc" id="roleDesc"></div>
+        <a class="btn btn-primary" id="roleCta" href="https://t.me/yyfvjk" target="_blank" rel="noopener">
+          Откликнуться
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">О нас</div>
+      <h2>Молодая команда. Большие идеи.</h2>
+    </div>
+    <div class="about-card reveal">
+      <p>Мы — небольшая, но быстро растущая команда, которая занимается разработкой, дизайном, контентом, автоматизацией и digital-проектами. Сейчас ищем новых людей, готовых работать и развиваться вместе с нами.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">Почему мы</div>
+      <h2>Почему стоит работать с нами</h2>
+      <p>Без бюрократии и душных регламентов — фокус на результате и развитии.</p>
+    </div>
+    <div class="grid-3">
+      <div class="feature reveal"><div class="feature-icon">🌍</div><h3>Удалённый формат</h3><p>Работай из любой точки мира — был бы интернет и желание.</p></div>
+      <div class="feature reveal"><div class="feature-icon">⏰</div><h3>Гибкий график</h3><p>Сам планируешь день. Главное — задачи и сроки.</p></div>
+      <div class="feature reveal"><div class="feature-icon">💸</div><h3>Понятная оплата</h3><p>За каждое выполненное задание — фиксированная или процентная оплата.</p></div>
+      <div class="feature reveal"><div class="feature-icon">🚀</div><h3>Реальный рост</h3><p>Сильные участники получают больше задач, процентов и ответственности.</p></div>
+      <div class="feature reveal"><div class="feature-icon">⚡</div><h3>Интересные проекты</h3><p>Digital, AI, автоматизация — не однотипная рутина.</p></div>
+      <div class="feature reveal"><div class="feature-icon">🎁</div><h3>Бонусы за инициативу</h3><p>Идея — это валюта. Предложил и сделал — получил.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VACANCIES -->
+<section id="vacancies">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">Вакансии</div>
+      <h2>Открытые позиции</h2>
+      <p>Не подходишь ни под одну? Напиши — обсудим.</p>
+    </div>
+    <div class="grid-2">
+      <div class="vacancy reveal" style="--c1:#7c5cff;--c2:#5c8bff">
+        <div class="vacancy-head"><div class="vacancy-emoji">💼</div><h3>Менеджер</h3></div>
+        <ul>
+          <li>Работа с клиентами</li>
+          <li>Поиск лидов и партнёров</li>
+          <li>Коммуникация с заказчиками</li>
+          <li>Оплата за задания</li>
+        </ul>
+      </div>
+      <div class="vacancy reveal" style="--c1:#ff5caa;--c2:#ff5c5c">
+        <div class="vacancy-head"><div class="vacancy-emoji">🎬</div><h3>Видеомонтажёр</h3></div>
+        <ul>
+          <li>Монтаж Reels / Shorts / TikTok</li>
+          <li>Кейсы, отзывы, промо</li>
+          <li>Контент для соцсетей</li>
+          <li>Оплата за ролик</li>
+        </ul>
+      </div>
+      <div class="vacancy reveal" style="--c1:#5cc8ff;--c2:#5cffd4">
+        <div class="vacancy-head"><div class="vacancy-emoji">💻</div><h3>Разработчик</h3></div>
+        <ul>
+          <li>Создание и доработка сайтов</li>
+          <li>Автоматизация / CRM / боты</li>
+          <li>Оптимизация и тех. задачи</li>
+          <li>Оплата за задачу / проект</li>
+        </ul>
+      </div>
+      <div class="vacancy reveal" style="--c1:#ffb35c;--c2:#ff5caa">
+        <div class="vacancy-head"><div class="vacancy-emoji">🎨</div><h3>Дизайнер</h3></div>
+        <ul>
+          <li>Креативы, баннеры, визуалы</li>
+          <li>Презентации, соцсети, лендинги</li>
+          <li>Работа с фирменным стилем</li>
+          <li>Оплата за макет</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">Оплата</div>
+      <h2>Понятная система оплаты</h2>
+      <p>Никаких сложных схем. Сделал — получил.</p>
+    </div>
+    <div class="payment reveal">
+      <div class="payment-list">
+        <div class="payment-item"><div class="payment-icon">1</div><p>Работа строится по системе заданий</p></div>
+        <div class="payment-item"><div class="payment-icon">2</div><p>За каждое выполненное и принятое задание начисляется оплата</p></div>
+        <div class="payment-item"><div class="payment-icon">3</div><p>Средняя оплата: <strong>от 200 грн</strong> за задание</p></div>
+        <div class="payment-item"><div class="payment-icon">4</div><p>Дополнительно — процентная оплата за отдельные задачи и проекты</p></div>
+        <div class="payment-item"><div class="payment-icon">5</div><p>Чем сложнее задача и выше результат — тем больше заработок</p></div>
+        <div class="payment-item"><div class="payment-icon">6</div><p>Активные участники получают больше задач, процентов и бонусов</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">Кого мы ищем</div>
+      <h2>Свой человек — это про</h2>
+    </div>
+    <div class="who-list">
+      <div class="who-pill reveal"><span class="check">✓</span>Ответственных</div>
+      <div class="who-pill reveal"><span class="check">✓</span>Тех, кто хочет зарабатывать</div>
+      <div class="who-pill reveal"><span class="check">✓</span>Готовых учиться и расти</div>
+      <div class="who-pill reveal"><span class="check">✓</span>Инициативных и активных</div>
+      <div class="who-pill reveal"><span class="check">✓</span>Умеющих доводить до результата</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="container">
+    <div class="cta reveal">
+      <h2>Хочешь стать <span class="rainbow-text">частью команды?</span></h2>
+      <p>Напиши нам в Telegram, расскажи немного о себе и своём опыте.</p>
+      <a class="btn btn-primary" href="https://t.me/yyfvjk" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+        Написать в Telegram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px">
+    <div class="logo"><div class="logo-mark">∞</div><span>Infinity team</span></div>
+    <a class="tg-icon-btn" href="https://t.me/yyfvjk" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+      @yyfvjk
+    </a>
+    <div class="copyright">© 2026 Infinity team. Все права защищены.</div>
+  </div>
+</footer>
+
+<script>
+  // ---------- CUSTOM CURSOR (lerp follow) ----------
+  (function(){
+    if (window.matchMedia('(hover:none),(pointer:coarse)').matches) return;
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mx = window.innerWidth/2, my = window.innerHeight/2;
+    let rx = mx, ry = my;
+    let dx = mx, dy = my;
+
+    window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; }, {passive:true});
+
+    function loop(){
+      // dot follows quickly
+      dx += (mx - dx) * 0.55;
+      dy += (my - dy) * 0.55;
+      // ring lags behind
+      rx += (mx - rx) * 0.18;
+      ry += (my - ry) * 0.18;
+      dot.style.transform = `translate(${dx}px, ${dy}px) translate(-50%,-50%)`;
+      ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    // hover effect on interactive elements
+    const hoverables = 'a, button, .feature, .vacancy, .who-pill, .payment-item, .roulette-center';
+    document.querySelectorAll(hoverables).forEach(el => {
+      el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+      el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+    });
+
+    // hide when leaving window
+    document.addEventListener('mouseleave', () => { dot.style.opacity = 0; ring.style.opacity = 0; });
+    document.addEventListener('mouseenter', () => { dot.style.opacity = 1; ring.style.opacity = 1; });
+  })();
+
+  // ---------- SCROLL REVEAL (IntersectionObserver, lightweight) ----------
+  (function(){
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(e=>e.classList.add('in')); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting){
+          // small staggered delay within a group
+          const idx = Array.from(e.target.parentElement.children).indexOf(e.target);
+          e.target.style.transitionDelay = Math.min(idx * 60, 300) + 'ms';
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(el => io.observe(el));
+  })();
+
+  // ---------- ROULETTE ----------
+  (function(){
+    const wheel = document.getElementById('wheel');
+    const btn = document.getElementById('spinBtn');
+    const result = document.getElementById('roleResult');
+    const roleName = document.getElementById('roleName');
+    const roleDesc = document.getElementById('roleDesc');
+
+    // Sector centers (degrees, measured clockwise from top where pointer is):
+    // 0: 45° (top-right)  -> Менеджер
+    // 1: 135° (bot-right) -> Видеомонтажёр
+    // 2: 225° (bot-left)  -> Разработчик
+    // 3: 315° (top-left)  -> Дизайнер
+    const roles = [
+      { name:'Менеджер 💼',        desc:'Работа с клиентами, поиск лидов и партнёров, коммуникация. Оплата за задания.',         angle:45  },
+      { name:'Видеомонтажёр 🎬',   desc:'Reels, Shorts, TikTok, кейсы, отзывы, промо. Контент для соцсетей. Оплата за ролик.', angle:135 },
+      { name:'Разработчик 💻',     desc:'Сайты, автоматизация, CRM, боты, оптимизация. Оплата за задачу или проект.',         angle:225 },
+      { name:'Дизайнер 🎨',        desc:'Креативы, баннеры, презентации, фирменный стиль, лендинги. Оплата за макет.',        angle:315 }
+    ];
+
+    let currentRotation = 0;
+    let spinning = false;
+
+    btn.addEventListener('click', () => {
+      if (spinning) return;
+      spinning = true;
+      btn.classList.add('spinning');
+      result.classList.remove('show');
+
+      const pick = Math.floor(Math.random() * roles.length);
+      const chosen = roles[pick];
+
+      // We want the chosen sector center to end up under the pointer (at top, 0°).
+      // The wheel rotates clockwise; to put angle `a` at the top we rotate by -a (mod 360).
+      // Add extra full spins for effect (5–7 spins).
+      const extraSpins = 5 + Math.floor(Math.random() * 3);
+      // Add small random jitter so it doesn't always land dead-center on the label
+      const jitter = (Math.random() - 0.5) * 30; // ±15deg within a 90deg sector — still inside it
+      const targetMod = (360 - chosen.angle + jitter + 360) % 360;
+
+      // Compute new absolute rotation > currentRotation
+      const currentMod = ((currentRotation % 360) + 360) % 360;
+      let delta = targetMod - currentMod;
+      if (delta <= 0) delta += 360;
+      const newRotation = currentRotation + extraSpins * 360 + delta;
+      currentRotation = newRotation;
+      wheel.style.transform = `rotate(${newRotation}deg)`;
+
+      // After spin, show the result
+      setTimeout(() => {
+        roleName.textContent = chosen.name;
+        roleDesc.textContent = chosen.desc;
+        result.classList.add('show');
+        btn.classList.remove('spinning');
+        spinning = false;
+      }, 3300);
+    });
+  })();
+</script>
+
+</body>
+</html>

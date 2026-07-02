@@ -8,7 +8,7 @@
 <meta name="description" content="Мы развиваем digital и AI проекты. Ищем менеджеров, видеомонтажёров, разработчиков и дизайнеров. Удалённо, гибкий график, понятная оплата." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   /* ---------- RESET / BASE ---------- */
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -26,6 +26,20 @@
   img,svg{display:block;max-width:100%}
   a{color:inherit;text-decoration:none}
   button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+  /* PREMIUM POLISH */
+  ::selection{background:rgba(124,92,255,.4);color:#fff}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:#0a0a12}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#5b3fd4,#7c5cff);border-radius:100px;border:2px solid #0a0a12}
+  ::-webkit-scrollbar-thumb:hover{background:#9a7dff}
+  .grain{
+    position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  }
 
   /* ---------- BACKGROUND (lightweight, no heavy blur) ---------- */
   .bg-grid{
@@ -91,7 +105,7 @@
     border-bottom:1px solid rgba(255,255,255,.06);
   }
   .nav-inner{display:flex;align-items:center;justify-content:space-between}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.01em;font-family:'Unbounded',sans-serif}
   .logo-mark{
     width:32px;height:32px;border-radius:9px;
     background:conic-gradient(from 180deg, #7c5cff, #ff5caa, #5cc8ff, #7c5cff);
@@ -130,8 +144,10 @@
     50%{opacity:.6;transform:scale(1.15)}
   }
   h1{
-    font-size:clamp(36px,7vw,84px);
-    font-weight:900;letter-spacing:-.03em;line-height:1.05;margin-bottom:24px;
+    font-family:'Unbounded',sans-serif;
+    font-size:clamp(30px,5.5vw,66px);
+    font-weight:700;letter-spacing:-.02em;line-height:1.12;margin-bottom:24px;
+    text-shadow:0 0 80px rgba(124,92,255,.35);
   }
   .rainbow-text{
     background:linear-gradient(
@@ -251,7 +267,12 @@
     font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:600;
     margin-bottom:16px;
   }
-  h2{font-size:clamp(28px,4.5vw,48px);font-weight:800;letter-spacing:-.025em;line-height:1.1;margin-bottom:16px}
+  h2{
+    font-family:'Unbounded',sans-serif;
+    font-size:clamp(22px,3.4vw,38px);font-weight:700;letter-spacing:-.015em;line-height:1.18;margin-bottom:16px;
+    background:linear-gradient(135deg,#fff 30%,#b48bff 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
   .section-head p{color:#a8a8bd;max-width:620px;margin:0 auto;font-size:17px}
 
   /* ---------- ABOUT ---------- */
@@ -315,7 +336,14 @@
     background:linear-gradient(90deg,var(--c1),var(--c2));
     opacity:0;transition:opacity .3s ease;
   }
-  .vacancy:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.18)}
+  .vacancy::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%), rgba(124,92,255,.13), transparent 60%);
+    opacity:0;transition:opacity .35s ease;
+  }
+  .vacancy:hover::after{opacity:1}
+  .vacancy>*{position:relative;z-index:1}
+  .vacancy:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.18);box-shadow:0 20px 50px rgba(124,92,255,.18)}
   .vacancy:hover::before{opacity:1}
   .vacancy-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
   .vacancy-emoji{
@@ -438,6 +466,8 @@
   </div>
 </nav>
 
+<div class="grain"></div>
+
 <!-- HERO -->
 <section class="hero">
   <div class="container">
@@ -463,27 +493,33 @@
               <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#5c8bff"/></linearGradient>
               <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5caa"/><stop offset="1" stop-color="#ff5c5c"/></linearGradient>
               <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5cc8ff"/><stop offset="1" stop-color="#5cffd4"/></linearGradient>
-              <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#ff5caa"/></linearGradient>
+              <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b45cff"/><stop offset="1" stop-color="#ff5cdb"/></linearGradient>
+              <linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#ff7a3c"/></linearGradient>
             </defs>
-            <!-- 4 sectors of 90deg each, starting from -45deg so each sector center is at top/right/bottom/left -->
-            <!-- Sector 0: top (Менеджер) center angle = 0 (pointer points up) -->
-            <path d="M100 100 L100 0 A100 100 0 0 1 200 100 Z" fill="url(#g1)"/>
-            <path d="M100 100 L200 100 A100 100 0 0 1 100 200 Z" fill="url(#g2)"/>
-            <path d="M100 100 L100 200 A100 100 0 0 1 0 100 Z" fill="url(#g3)"/>
-            <path d="M100 100 L0 100 A100 100 0 0 1 100 0 Z" fill="url(#g4)"/>
+            <!-- 5 sectors of 72deg, centers at 0/72/144/216/288 clockwise from top -->
+            <path d="M100 100 L41.22 19.1 A100 100 0 0 1 158.78 19.1 Z" fill="url(#g1)"/>
+            <path d="M100 100 L158.78 19.1 A100 100 0 0 1 195.11 130.9 Z" fill="url(#g2)"/>
+            <path d="M100 100 L195.11 130.9 A100 100 0 0 1 100.0 200.0 Z" fill="url(#g3)"/>
+            <path d="M100 100 L100.0 200.0 A100 100 0 0 1 4.89 130.9 Z" fill="url(#g4)"/>
+            <path d="M100 100 L4.89 130.9 A100 100 0 0 1 41.22 19.1 Z" fill="url(#g5)"/>
             <!-- separators -->
-            <line x1="100" y1="0" x2="100" y2="200" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
-            <line x1="0" y1="100" x2="200" y2="100" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
-            <!-- emojis in each sector -->
-            <text x="150" y="55" text-anchor="middle" font-size="22" dominant-baseline="middle">💼</text>
-            <text x="150" y="150" text-anchor="middle" font-size="22" dominant-baseline="middle">🎬</text>
-            <text x="50"  y="150" text-anchor="middle" font-size="22" dominant-baseline="middle">💻</text>
-            <text x="50"  y="55"  text-anchor="middle" font-size="22" dominant-baseline="middle">🎨</text>
+            <line x1="100" y1="100" x2="41.22" y2="19.1" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+            <line x1="100" y1="100" x2="158.78" y2="19.1" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+            <line x1="100" y1="100" x2="195.11" y2="130.9" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+            <line x1="100" y1="100" x2="100.0" y2="200.0" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+            <line x1="100" y1="100" x2="4.89" y2="130.9" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+            <!-- emojis -->
+            <text x="100.0" y="38.0" text-anchor="middle" font-size="20" dominant-baseline="middle">💼</text>
+            <text x="158.97" y="80.84" text-anchor="middle" font-size="20" dominant-baseline="middle">🎬</text>
+            <text x="136.44" y="150.16" text-anchor="middle" font-size="20" dominant-baseline="middle">💻</text>
+            <text x="63.56" y="150.16" text-anchor="middle" font-size="20" dominant-baseline="middle">🎨</text>
+            <text x="41.03" y="80.84" text-anchor="middle" font-size="20" dominant-baseline="middle">🧊</text>
             <!-- labels -->
-            <text x="150" y="78" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">МЕНЕДЖЕР</text>
-            <text x="150" y="128" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">МОНТАЖ</text>
-            <text x="50"  y="128" text-anchor="middle" font-size="9" fill="#fff" font-weight="700">РАЗРАБ</text>
-            <text x="50"  y="78"  text-anchor="middle" font-size="9" fill="#fff" font-weight="700">ДИЗАЙН</text>
+            <text x="100.0" y="60.0" text-anchor="middle" font-size="8.5" fill="#fff" font-weight="700" dominant-baseline="middle">МЕНЕДЖЕР</text>
+            <text x="138.04" y="87.64" text-anchor="middle" font-size="8.5" fill="#fff" font-weight="700" dominant-baseline="middle">МОНТАЖ</text>
+            <text x="123.51" y="132.36" text-anchor="middle" font-size="8.5" fill="#fff" font-weight="700" dominant-baseline="middle">РАЗРАБ</text>
+            <text x="76.49" y="132.36" text-anchor="middle" font-size="8.5" fill="#fff" font-weight="700" dominant-baseline="middle">ДИЗАЙН</text>
+            <text x="61.96" y="87.64" text-anchor="middle" font-size="8.5" fill="#fff" font-weight="700" dominant-baseline="middle">3D</text>
           </svg>
         </div>
         <button class="roulette-center" id="spinBtn" aria-label="Крутить рулетку"><span>КРУТИ</span></button>
@@ -569,13 +605,22 @@
           <li>Оплата за задачу / проект</li>
         </ul>
       </div>
-      <div class="vacancy reveal" style="--c1:#ffb35c;--c2:#ff5caa">
+      <div class="vacancy reveal" style="--c1:#b45cff;--c2:#ff5cdb">
         <div class="vacancy-head"><div class="vacancy-emoji">🎨</div><h3>Дизайнер</h3></div>
         <ul>
           <li>Креативы, баннеры, визуалы</li>
           <li>Презентации, соцсети, лендинги</li>
           <li>Работа с фирменным стилем</li>
           <li>Оплата за макет</li>
+        </ul>
+      </div>
+      <div class="vacancy reveal" style="--c1:#ffb35c;--c2:#ff7a3c">
+        <div class="vacancy-head"><div class="vacancy-emoji">🧊</div><h3>3D-художник (Blender)</h3></div>
+        <ul>
+          <li>3D-моделирование и визуализация</li>
+          <li>Анимация, интро, 3D-логотипы</li>
+          <li>Ассеты для игр и брендов</li>
+          <li>Оплата за модель / сцену</li>
         </ul>
       </div>
     </div>
@@ -701,6 +746,15 @@
     els.forEach(el => io.observe(el));
   })();
 
+  // ---------- CARD SPOTLIGHT ----------
+  document.querySelectorAll('.vacancy').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
   // ---------- ROULETTE ----------
   (function(){
     const wheel = document.getElementById('wheel');
@@ -709,16 +763,14 @@
     const roleName = document.getElementById('roleName');
     const roleDesc = document.getElementById('roleDesc');
 
-    // Sector centers (degrees, measured clockwise from top where pointer is):
-    // 0: 45° (top-right)  -> Менеджер
-    // 1: 135° (bot-right) -> Видеомонтажёр
-    // 2: 225° (bot-left)  -> Разработчик
-    // 3: 315° (top-left)  -> Дизайнер
+    // Sector centers (degrees, clockwise from top where pointer is):
+    // 0°: Менеджер, 72°: Видеомонтажёр, 144°: Разработчик, 216°: Дизайнер, 288°: 3D-художник
     const roles = [
-      { name:'Менеджер 💼',        desc:'Работа с клиентами, поиск лидов и партнёров, коммуникация. Оплата за задания.',         angle:45  },
-      { name:'Видеомонтажёр 🎬',   desc:'Reels, Shorts, TikTok, кейсы, отзывы, промо. Контент для соцсетей. Оплата за ролик.', angle:135 },
-      { name:'Разработчик 💻',     desc:'Сайты, автоматизация, CRM, боты, оптимизация. Оплата за задачу или проект.',         angle:225 },
-      { name:'Дизайнер 🎨',        desc:'Креативы, баннеры, презентации, фирменный стиль, лендинги. Оплата за макет.',        angle:315 }
+      { name:'Менеджер 💼',          desc:'Работа с клиентами, поиск лидов и партнёров, коммуникация. Оплата за задания.',          angle:0   },
+      { name:'Видеомонтажёр 🎬',     desc:'Reels, Shorts, TikTok, кейсы, отзывы, промо. Контент для соцсетей. Оплата за ролик.',  angle:72  },
+      { name:'Разработчик 💻',       desc:'Сайты, автоматизация, CRM, боты, оптимизация. Оплата за задачу или проект.',          angle:144 },
+      { name:'Дизайнер 🎨',          desc:'Креативы, баннеры, презентации, фирменный стиль, лендинги. Оплата за макет.',         angle:216 },
+      { name:'3D-художник 🧊',       desc:'Blender: 3D-модели, визуализация, анимация, ассеты для игр и брендов. Оплата за модель.', angle:288 }
     ];
 
     let currentRotation = 0;
@@ -738,7 +790,7 @@
       // Add extra full spins for effect (5–7 spins).
       const extraSpins = 5 + Math.floor(Math.random() * 3);
       // Add small random jitter so it doesn't always land dead-center on the label
-      const jitter = (Math.random() - 0.5) * 30; // ±15deg within a 90deg sector — still inside it
+      const jitter = (Math.random() - 0.5) * 24; // ±12deg within a 72deg sector — still inside it
       const targetMod = (360 - chosen.angle + jitter + 360) % 360;
 
       // Compute new absolute rotation > currentRotation
